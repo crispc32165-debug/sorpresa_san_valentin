@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤍 Para Ti, Mi Amor 🤍</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Corazones flotantes de fondo -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Pantalla de bienvenida -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-content">
+            <h1 class="romantic-title">🤍 Para Ti 🤍</h1>
+            <p class="subtitle">Un mensaje especial está esperando...</p>
+            <button class="unlock-btn" id="unlockBtn">
+                <span>Abrir mi corazón</span>
+                <div class="heart-icon">🤍</div>
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenido principal -->
+    <div class="main-content" id="mainContent">
+        <div class="container">
+            <header class="header">
+                <h1 class="main-title">Feliz San Valentín</h1>
+                <p class="date">14 de Febrero, 2026</p>
+            </header>
+
+            <div class="love-card">
+                <div class="card-header">
+                    <div class="heart-beat">🤍</div>
+                </div>
+                <div class="card-body">
+                    <h2 class="message-title">Mi Amor,</h2>
+                    <p class="love-message">
+                        En este día especial, quiero que sepas que cada momento a tu lado
+                        es un regalo. Eres la razón de mi sonrisa, la luz en mis días,
+                        y el amor de mi vida.
+                    </p>
+                    <p class="love-message">
+                        Este es solo el comienzo de una sorpresa especial que he preparado para ti...
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contador de tiempo juntos -->
+            <div class="counter-card">
+                <h3 class="counter-title">Nuestro Tiempo Juntos 🤍</h3>
+                <div class="counter-display" id="counterDisplay">
+                    <div class="counter-item">
+                        <span class="counter-number" id="days">0</span>
+                        <span class="counter-label">Días</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="hours">0</span>
+                        <span class="counter-label">Horas</span>
+                    </div>
+                    <div class="counter-item">
+                        <span class="counter-number" id="minutes">0</span>
+                        <span class="counter-label">Minutos</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botón de Sorpresa -->
+            <div class="surprise-section" id="surpriseSection">
+                <button class="surprise-btn" id="surpriseBtn">
+                    <span>🤍 Tengo una sorpresa para ti 🤍</span>
+                    <span class="sparkle">✨</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Galería de Fotos (oculta inicialmente) - FUERA del main-content -->
+    <div class="gallery-section hidden" id="gallerySection">
+        <h3 class="gallery-title">🤍 Nuestros Momentos Especiales 🤍</h3>
+        <div class="gallery-container">
+            <div class="gallery-wrapper" id="galleryWrapper">
+                <div class="photo-slide active">
+                    <img src="IMG-20260209-WA0047.jpg" alt="Momento especial 1">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Contigo cada momento es mágico ✨</p>
+                    </div>
+                </div>
+                <div class="photo-slide">
+                    <img src="IMG-20260209-WA0048.jpg" alt="Momento especial 2">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Eres mi razón de sonreír 😊</p>
+                    </div>
+                </div>
+
+                <div class="photo-slide">
+                    <img src="IMG-20260209-WA0050.jpg" alt="Momento especial 4">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Mi amor por ti crece cada día 💗</p>
+                    </div>
+                </div>
+                <div class="photo-slide">
+                    <img src="IMG-20260209-WA0051.jpg" alt="Momento especial 5">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Eres mi mundo entero 🌍</p>
+                    </div>
+                </div>
+                <div class="photo-slide">
+                    <img src="IMG-20260209-WA0052.jpg" alt="Momento especial 6">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Juntos somos perfectos 💫</p>
+                    </div>
+                </div>
+                <div class="photo-slide">
+                    <img src="IMG-20260209-WA0063.jpg" alt="Momento especial 7">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Me haces tan feliz 😍</p>
+                    </div>
+                </div>
+                <div class="photo-slide">
+                    <img src="IMG-20260209-WA0064.jpg" alt="Momento especial 8">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Te amo más que a nada ❤️</p>
+                    </div>
+                </div>
+                <div class="photo-slide">
+                    <img src="b0816490-1aca-470e-a1ba-f640147196b7.jpg" alt="Momento especial 9">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Siempre en mi corazón 💖</p>
+                    </div>
+                </div>
+                <div class="photo-slide">
+                    <img src="d88590fc-a4fa-4245-a8ee-40915c94bf98.jpg" alt="Momento especial 10">
+                    <div class="photo-overlay">
+                        <p class="photo-caption">Gracias por todo tu amor 💕</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controles de navegación -->
+            <button class="gallery-nav prev" id="prevBtn">
+                <span>‹</span>
+            </button>
+            <button class="gallery-nav next" id="nextBtn">
+                <span>›</span>
+            </button>
+
+            <!-- Indicadores -->
+            <div class="gallery-indicators" id="galleryIndicators"></div>
+
+            <!-- Botones de navegación Atrás y Fin -->
+            <div class="gallery-nav-buttons">
+                <button class="nav-button back-btn" id="backBtn">
+                    <span>← Atrás</span>
+                </button>
+                <button class="nav-button finish-btn" id="finishBtn">
+                    <span>Fin →</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Escena Final: Poema - FUERA del main-content -->
+    <div class="final-scene hidden" id="finalScene">
+        <div class="final-container">
+            <div class="poem-card">
+                <h1 class="final-title">Para Ti, Mi Amor 🤍</h1>
+
+                <div class="poem-content">
+                    <p class="poem-verse">
+                        No es un chocolate envuelto en papel dorado,<br>
+                        ni una carta escrita con tinta perfumada,<br>
+                        es algo más profundo, más sincero,<br>
+                        hecho con el corazón, con amor verdadero.
+                    </p>
+
+                    <p class="poem-verse">
+                        Cada línea de código, cada detalle pensado,<br>
+                        cada foto elegida con cuidado atesorado,<br>
+                        son horas de mi vida dedicadas a ti,<br>
+                        para que sepas cuánto significas para mí.
+                    </p>
+
+                    <p class="poem-verse">
+                        No encontrarás esto en ninguna tienda,<br>
+                        no tiene precio, no se vende,<br>
+                        porque está tejido con mis sentimientos,<br>
+                        con sueños, promesas y buenos momentos.
+                    </p>
+
+                    <p class="poem-verse">
+                        Eres la razón de cada amanecer,<br>
+                        la melodía que quiero escuchar al atardecer,<br>
+                        mi refugio, mi paz, mi todo,<br>
+                        la persona que amo de cualquier modo.
+                    </p>
+
+                    <p class="poem-verse final-verse">
+                        Así que acepta este regalo digital,<br>
+                        hecho con amor, único y especial,<br>
+                        porque aunque no lo puedas tocar o probar,<br>
+                        está hecho para demostrarte cuánto te puedo amar.
+                    </p>
+                </div>
+
+                <div class="dedication">
+                    <p class="dedication-text">
+                        💝 Este no es un chocolate ni una carta tradicional,<br>
+                        pero está hecho con mucho amor y dedicación.<br>
+                        Cada detalle fue pensado especialmente para ti,<br>
+                        porque eres lo más importante en mi vida. 💝
+                    </p>
+                </div>
+
+                <div class="final-hearts">
+                    <span class="heart-animation">🤍</span>
+                    <span class="heart-animation">💕</span>
+                    <span class="heart-animation">🤍</span>
+                    <span class="heart-animation">💗</span>
+                    <span class="heart-animation">💕</span>
+                    <span class="heart-animation">🤍</span>
+                </div>
+
+                <!-- Botones de navegación -->
+                <div class="final-nav-buttons">
+                    <button class="final-nav-button back-to-gallery-btn" id="backToGalleryBtn">
+                        <span>← Atrás</span>
+                    </button>
+                    <button class="final-nav-button close-btn" id="closeBtn">
+                        <span>🏠 Inicio</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

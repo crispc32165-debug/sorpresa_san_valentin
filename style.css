@@ -1,0 +1,794 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Corazones flotantes de fondo */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    font-size: 20px;
+    opacity: 0;
+    animation: float-up 6s ease-in infinite;
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.8;
+    }
+
+    90% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Pantalla de bienvenida */
+.welcome-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.welcome-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-content {
+    text-align: center;
+    padding: 20px;
+    animation: fade-in-up 1s ease;
+}
+
+.romantic-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    color: white;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.subtitle {
+    font-size: clamp(1rem, 4vw, 1.3rem);
+    color: rgba(255, 255, 255, 0.95);
+    margin-bottom: 40px;
+    font-weight: 300;
+}
+
+.unlock-btn {
+    background: white;
+    color: #f5576c;
+    border: none;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.unlock-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+.unlock-btn:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.heart-icon {
+    font-size: 1.3rem;
+    animation: heart-beat 1.5s ease-in-out infinite;
+}
+
+@keyframes heart-beat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes fade-in-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Contenido principal */
+.main-content {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease 0.3s, visibility 0.8s ease 0.3s;
+    position: relative;
+    z-index: 10;
+}
+
+.main-content.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    padding: 40px 20px 30px;
+    animation: fade-in-up 1s ease;
+}
+
+.main-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 6vw, 3rem);
+    color: white;
+    margin-bottom: 10px;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.date {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+}
+
+/* Tarjeta de amor */
+.love-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    margin-bottom: 25px;
+    animation: fade-in-up 1s ease 0.2s both;
+}
+
+.card-header {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 30px;
+    text-align: center;
+}
+
+.heart-beat {
+    font-size: 3rem;
+    animation: heart-beat 1.5s ease-in-out infinite;
+    display: inline-block;
+}
+
+.card-body {
+    padding: 30px 25px;
+}
+
+.message-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: #f5576c;
+    margin-bottom: 20px;
+}
+
+.love-message {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Contador */
+.counter-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 30px 25px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    margin-bottom: 25px;
+    animation: fade-in-up 1s ease 0.4s both;
+}
+
+.counter-title {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: #f5576c;
+    margin-bottom: 25px;
+}
+
+.counter-display {
+    display: flex;
+    justify-content: space-around;
+    gap: 15px;
+}
+
+.counter-item {
+    flex: 1;
+    text-align: center;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 20px 10px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(245, 87, 108, 0.3);
+}
+
+.counter-number {
+    display: block;
+    font-size: clamp(1.8rem, 5vw, 2.5rem);
+    font-weight: 700;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.counter-label {
+    display: block;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Botón de Sorpresa */
+.surprise-section {
+    text-align: center;
+    padding: 20px;
+    animation: fade-in-up 1s ease 0.6s both;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.surprise-section.hidden {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    visibility: hidden;
+}
+
+.surprise-btn {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    border-radius: 50px;
+    font-size: clamp(1rem, 4vw, 1.2rem);
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 40px rgba(255, 20, 147, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.surprise-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.surprise-btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.surprise-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(255, 20, 147, 0.6);
+}
+
+.surprise-btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.surprise-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+.sparkle {
+    font-size: 1.5rem;
+    animation: sparkle-spin 2s ease-in-out infinite;
+}
+
+@keyframes sparkle-spin {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(180deg) scale(1.2);
+    }
+}
+
+/* Galería de Fotos */
+.gallery-section {
+    padding: 20px;
+    animation: gallery-reveal 0.8s ease both;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.gallery-section.hidden {
+    display: none;
+}
+
+/* Ocultar contenido principal cuando la galería está visible */
+.main-content.gallery-active {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@keyframes gallery-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.gallery-title {
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    color: white;
+    margin-bottom: 25px;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-container {
+    position: relative;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    aspect-ratio: 4/5;
+    max-height: 70vh;
+}
+
+.gallery-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.photo-slide.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+.photo-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 25px;
+    background-color: #000000;
+    /* Pure black for professional contrast */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    /* Adds depth */
+}
+
+.photo-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(245, 87, 108, 0.95) 0%, rgba(245, 87, 108, 0.8) 50%, transparent 100%);
+    padding: 30px 20px 20px;
+    transform: translateY(0);
+    transition: transform 0.3s ease;
+}
+
+.photo-caption {
+    font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+    color: white;
+    text-align: center;
+    margin: 0;
+    font-weight: 500;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Botones de navegación del carrusel */
+.gallery-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    font-size: 2rem;
+    color: #f5576c;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.gallery-nav:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-nav:active {
+    transform: translateY(-50%) scale(1.05);
+}
+
+.gallery-nav.prev {
+    left: 15px;
+}
+
+.gallery-nav.next {
+    right: 15px;
+}
+
+.gallery-nav span {
+    display: block;
+    line-height: 0.8;
+}
+
+/* Indicadores */
+.gallery-indicators {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.indicator.active {
+    background: white;
+    border-color: #f5576c;
+    transform: scale(1.2);
+}
+
+.indicator:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* Botones de navegación Atrás y Fin */
+.gallery-nav-buttons {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 10;
+}
+
+.nav-button {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+}
+
+.nav-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+}
+
+.nav-button:active {
+    transform: translateY(0);
+}
+
+/* Escena Final del Poema */
+.final-scene {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    z-index: 3000;
+    overflow-y: auto;
+    animation: gallery-reveal 0.8s ease both;
+}
+
+.final-scene.hidden {
+    display: none;
+}
+
+.final-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.poem-card {
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 30px;
+    padding: 40px 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: fade-in-up 1s ease;
+}
+
+.final-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2rem, 7vw, 3.5rem);
+    color: #f5576c;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 10px rgba(245, 87, 108, 0.3);
+}
+
+.poem-content {
+    margin-bottom: 40px;
+}
+
+.poem-verse {
+    font-size: clamp(0.95rem, 3vw, 1.1rem);
+    line-height: 2;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: center;
+    font-style: italic;
+}
+
+.final-verse {
+    color: #f5576c;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+.dedication {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 20px;
+    padding: 25px 20px;
+    margin-bottom: 30px;
+}
+
+.dedication-text {
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    line-height: 1.8;
+    color: white;
+    text-align: center;
+    margin: 0;
+}
+
+.final-hearts {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 2rem;
+}
+
+.heart-animation {
+    display: inline-block;
+    animation: heart-beat 1.5s ease-in-out infinite;
+}
+
+.heart-animation:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.heart-animation:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.heart-animation:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+.heart-animation:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+.heart-animation:nth-child(6) {
+    animation-delay: 1s;
+}
+
+/* Botones de navegación de la escena final */
+.final-nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.final-nav-button {
+    background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+}
+
+.final-nav-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+}
+
+.final-nav-button:active {
+    transform: translateY(-1px);
+}
+
+.close-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.close-btn:hover {
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+/* Responsive para pantallas muy pequeñas */
+@media (max-width: 400px) {
+    .container {
+        padding: 15px;
+    }
+
+    .card-body {
+        padding: 25px 20px;
+    }
+
+    .counter-display {
+        gap: 10px;
+    }
+
+    .counter-item {
+        padding: 15px 8px;
+    }
+
+    .poem-card {
+        padding: 30px 20px;
+    }
+
+    .nav-button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Landscape mobile */
+@media (max-height: 600px) and (orientation: landscape) {
+    .header {
+        padding: 20px 20px 15px;
+    }
+
+    .welcome-content {
+        padding: 10px;
+    }
+
+    .final-container {
+        padding: 20px;
+    }
+}
